@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>말랑말랑 테라피 - 수인 힐링 샵</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Gothic+Eco:wght@400;700&family=Gamja+Flower&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fffcf9;
+  --card: #ffffff;
+  --accent-pink: #ffdae9;
+  --accent-purple: #e8c6ff;
+  --text: #3d3535; 
+  --sub: #665f5f;  
+  --point: #ff8fb1;
+}
+
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; letter-spacing: -1px; } 
+
+body {
+  margin: 0;
+  font-family: 'Gaegu', cursive;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* --- 입장 팝업 --- */
+#bookingModal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center; z-index: 5000;
+  background: rgba(255, 218, 233, 1);
+  transition: all 0.8s ease;
+  opacity: 1;
+}
+
+#bookingModal.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-content { 
+  background: white; padding: 40px; border-radius: 50px; text-align: center; 
+  border: 5px solid var(--point); width: 90%; max-width: 480px;
+}
+
+/* --- 테라피스트 소개 수정 --- */
+.therapist h3 { font-size: 34px; margin: 5px 0; color: #000; font-weight: 700; }
+.therapist .desc { font-size: 20px; color: #111; font-weight: 700; margin-bottom: 15px; }
+/* [수정] 특징/버릇 부분 회색 처리 */
+.therapist .habit { 
+  font-size: 17px; 
+  color: #777; 
+  background: #f4f4f4; 
+  padding: 15px; 
+  border-radius: 20px; 
+  font-weight: 400; 
+}
+
+/* --- [수정] 코스 타이틀 삐져나감 해결 --- */
+.course-title { 
+  font-size: 24px; font-weight: bold; color: #000; margin-bottom: 8px; 
+  display: block;
+  word-break: keep-all; /* 단어 단위로 줄바꿈되어 밖으로 안 나감 */
+}
+
+/* --- 나머지 스타일 유지 --- */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 15px 0 10px 0; z-index: 1000;
+  border-bottom: 3px dotted var(--accent-pink);
+}
+header .logo { font-size: 28px; color: var(--point); font-weight: 700; margin-bottom: 8px; }
+header nav { display: flex; gap: 35px; }
+header nav a { text-decoration: none; color: var(--text); font-weight: 700; font-size: 20px; transition: color 0.2s; }
+
+.hero { padding: 170px 24px 70px; text-align: center; background: linear-gradient(180deg, #fffcf9 0%, #fff0f5 100%); }
+.hero h1 { font-size: 52px; margin-bottom: 10px; color: var(--point); letter-spacing: -2px; }
+.hero p { font-size: 24px; color: var(--sub); font-family: 'Gamja Flower'; }
+
+section { max-width: 1100px; margin: 0 auto; padding: 50px 24px; }
+section h2 { font-size: 42px; text-align: center; margin-bottom: 40px; color: #332222; font-weight: 700; }
+
+.therapists { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.therapist { background: var(--card); border-radius: 40px; padding: 30px; box-shadow: 0 10px 30px rgba(255,143,177,0.1); border: 4px solid #fff; }
+.therapist img.profile { width: 100%; height: 280px; object-fit: cover; border-radius: 25px; margin-bottom: 20px; }
+.therapist .badge { display: inline-block; background: var(--accent-pink); padding: 4px 12px; border-radius: 15px; font-size: 16px; font-weight: bold; margin-bottom: 10px; }
+.therapist .info { font-size: 18px; color: var(--point); font-weight: bold; margin-bottom: 10px; }
+
+.menu-group { background: #fff; border-radius: 40px; padding: 40px; border: 3px dashed var(--accent-purple); margin-bottom: 40px; }
+.menu-group.special { border-color: var(--point); background: #fff9fa; border-style: solid; }
+.menu-group h3 { font-size: 36px; margin-bottom: 10px; font-weight: 700; }
+.menu-group .main-desc { font-size: 20px; font-weight: bold; color: #222; }
+.menu-group .tip { color: #8c71d6; font-size: 18px; margin-bottom: 30px; font-family: 'Gamja Flower'; }
+
+.course-item { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px dotted #ddd; }
+.course-desc { font-size: 19px; color: #444; margin-bottom: 5px; }
+
+.gallery-card { background: #fff; border-radius: 40px; padding: 10px 30px 30px 30px; margin-bottom: 40px; border: 2px solid #eee; }
+.gallery-card h4 { font-size: 28px; margin-bottom: 20px; color: #333; text-align: center; font-weight: 700; }
+.thumb-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.thumb-wrap img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; cursor: pointer; transition: 0.2s; }
+
+.heart-booking-btn {
+  position: fixed; bottom: 30px; right: 30px;
+  width: 100px; height: 100px; background: var(--point);
+  border-radius: 50%; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; color: white;
+  z-index: 2000; cursor: pointer; animation: heartBeat 2s infinite;
+  box-shadow: 0 10px 20px rgba(255,143,177,0.4);
+}
+@keyframes heartBeat { 0%, 20%, 40%, 100% { transform: scale(1); } 10%, 30% { transform: scale(1.1); } }
+
+#calendarModal, #actionModal, #imgModal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  display: none; justify-content: center; align-items: center; z-index: 3000;
+}
+#calendarModal, #actionModal { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px); }
+
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 20px; }
+.cal-day-label { font-weight: bold; color: #aaa; padding-bottom: 5px; }
+.cal-date { height: 40px; display: flex; align-items: center; justify-content: center; color: #ddd; border-radius: 12px; }
+.cal-date.active { background: var(--point); color: white; cursor: pointer; font-weight: bold; }
+.cal-notice { margin-top: 20px; padding: 15px; background: #fff8fa; border-radius: 20px; font-size: 16px; color: #777; text-align: left; }
+
+.btn-group { display: flex; justify-content: center; gap: 10px; margin-top: 25px; width: 100%; }
+.btn { flex: 1; white-space: nowrap; padding: 15px 10px; border-radius: 30px; border: none; font-size: 20px; font-family: 'Gaegu'; font-weight: bold; cursor: pointer; }
+.btn-yes { background: var(--point); color: white; }
+.btn-no { background: #eee; color: #555; }
+
+footer { background-color: #f7f2f0; padding: 50px 24px; text-align: center; border-top: 1px solid #eee; margin-top: 60px; }
+.law-notice { font-size: 16px; color: var(--sub); line-height: 1.6; margin-bottom: 15px; }
+</style>
+</head>
+<body style="overflow: hidden;"> 
+<div id="bookingModal">
+  <div class="modal-content">
+    <h2 style="font-size: 32px; color: var(--point);">지금 바로<br>입장하시겠습니까?</h2>
+    <p style="font-size: 22px;">포근한 손길과 말랑한 치유가 기다리는<br><b>말랑말랑 테라피</b>입니다.</p>
+    <div class="btn-group">
+      <button class="btn btn-yes" onclick="closeEntrance()">네, 입장할래요</button>
+      <button class="btn btn-no" onclick="refuseEntrance()">아니오</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="logo">말랑말랑 테라피 🐾</div>
+  <nav><a href="#therapists">테라피스트</a><a href="#menu">코스 안내</a><a href="#gallery">갤러리</a></nav>
+</header>
+
+<div class="hero">
+  <h1>포근한 손길,<br>말랑한 치유</h1>
+  <p>지친 당신의 몸과 마음을 수인<br>테라피스트들이 정성껏 녹여드립니다.</p>
+</div>
+
+<section id="therapists">
+  <h2>테라피스트들을<br>소개해요!</h2>
+  <div class="therapists">
+    <div class="therapist">
+      <img src="https://i.ifh.cc/AON0kh.png" class="profile">
+      <div class="badge">인기 테라피스트</div>
+      <h3>강우림 (쿠마)</h3>
+      <p class="info">195cm / 31세 / 흑곰 수인</p>
+      <p class="desc">거대한 덩치와 두껍고 큰 손으로 깊은 근육을 풀어주는 파워 마사지</p>
+      <div class="habit"><b>특징/버릇:</b> 상냥하고 조용한 성격. 손님의 칭찬에 약함. 자신의 힘과 덩치 때문에 작은 동물이나 소형 수인을 무서워함. 힘 조절에 서툴러 가끔 기물을 파손함.</div>
+    </div>
+    <div class="therapist">
+      <img src="https://i.ifh.cc/ll03Tr.png" class="profile">
+      <div class="badge">주니어 테라피스트</div>
+      <h3>서은재 (냐오)</h3>
+      <p class="info">172cm / 24세 / 검은 고양이 수인</p>
+      <p class="desc">부드러운 육구를 이용한 매끄럽고 섬세한 스웨디시 마사지</p>
+      <div class="habit"><b>특징/버릇:</b> 자존감 낮고 눈치 많이 보는 성격. 기분이 좋아지면 자신도 모르게 골골송을 흥얼거리거나 꾹꾹이를 함. 손님이 다른 이에게 관심을 주면 은근한 질투를 드러냄.</div>
+    </div>
+    <div class="therapist">
+      <img src="https://i.ifh.cc/wGoSXt.png" class="profile">
+      <div class="badge">매니저</div>
+      <h3>권주혁 (제이)</h3>
+      <p class="info">188cm / 34세 / 늑대 수인</p>
+      <p class="desc">날카로운 손끝으로 경혈과 포인트를 정확히 짚어내는 건식 지압</p>
+      <div class="habit"><b>특징/버릇:</b> 능글맞고 여유로운 성격. 대화 중 무의식적으로 상대의 손목이나 목덜미처럼 약한 부위를 시선으로 훑는 버릇이 있음. 그의 마사지는 치료보다 쾌락에 가깝다는 소문 존재.</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>코스 안내</h2>
+  <div class="menu-group">
+    <h3>A. 소프트 케어 (Soft Care)</h3>
+    <p class="main-desc">설명: 몸과 마음의 피로를 풀어주는 기본 힐링 코스. 건전한 분위기에서 진행됨.</p>
+    <p class="tip">💡 팁: 피로를 풀고 싶을 때, 테라피스트와 친밀한 대화를 나누고 싶을 때!</p>
+    <div class="course-item">
+      <div class="course-title">[A-1] 쿠마의 딥 포레스트 케어</div>
+      <p class="course-desc">설명: 흑곰의 크고 따뜻한 손으로 뭉친 심부 근육을 집중적으로 풀어주는 파워 마사지. 만성 피로와 근육통에 효과적.</p>
+    </div>
+    <div class="course-item">
+      <div class="course-title">[A-2] 냐오의 클라우드 터치 케어</div>
+      <p class="course-desc">설명: 고양이의 부드러운 육구로 전신을 섬세하게 쓸어내리는 스웨디시 마사지. 스트레스 완화와 심리적 안정에 탁월.</p>
+    </div>
+    <div class="course-item">
+      <div class="course-title">[A-3] 제이의 핀포인트 터치</div>
+      <p class="course-desc">설명: 날카로운 손끝으로 경혈과 트리거 포인트를 정확히 짚어내는 건식 지압. 능숙하게 대화를 걸며 손님의 반응과 상태를 체크함.</p>
+    </div>
+  </div>
+
+  <div class="menu-group special">
+    <h3>B. 스페셜 케어 (Special Care) 🔞</h3>
+    <p class="main-desc">설명: 테라피스트와의 깊은 유대감 혹은 높은 팁을 지불한 사람에게만 제공되는 19금 시크릿 코스.</p>
+    <p class="tip">🔥 팁: 테라피스트와 농밀하고 직접적인 성적 교감을 원할 때!</p>
+    <div class="course-item">
+      <div class="course-title">[B-1] 쿠마의 허니 딥 케어</div>
+      <p class="course-desc">설명: 쿠마의 체온과 무게를 이용한 밀착형 마사지. 평소보다 과감한 스킨십과 힘 조절이 아슬아슬하게 오가는 배덕감이 특징.</p>
+    </div>
+    <div class="course-item">
+      <div class="course-title">[B-2] 냐오의 캣닙 홀릭 케어</div>
+      <p class="course-desc">설명: 모든 경계심이 허물어진 상태에서 진행되는 서비스. 꾹꾹이, 그루밍 등 애정 표현이 포함된 전신 마사지.</p>
+    </div>
+    <div class="course-item">
+      <div class="course-title">[B-3] 제이의 풀문 시크릿 케어</div>
+      <p class="course-desc">설명: '특별 관리'를 명목으로 제이가 직접 시술하는 전신 오일 마사지. 치료를 넘어선 쾌락 위주의 감각 개발 코스.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>보너스 컷 갤러리</h2>
+  <div class="gallery-card">
+    <h4>강우림 (쿠마) 🐻</h4>
+    <div class="thumb-wrap">
+      <img src="https://i.ifh.cc/KMX4gS.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/YvoSAd.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/VfpWNj.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/PCw6ao.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/m5dRcc.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/jsf51H.png" onclick="openImg(this.src)">
+    </div>
+  </div>
+  <div class="gallery-card">
+    <h4>서은재 (냐오) 🐱</h4>
+    <div class="thumb-wrap">
+      <img src="https://i.ifh.cc/Nj1amj.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/m4FGk0.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/j3Z1fx.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/7FxWvv.jpg" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/OGAC9h.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/tQKxwQ.png" onclick="openImg(this.src)">
+    </div>
+  </div>
+  <div class="gallery-card">
+    <h4>권주혁 (제이) 🐺</h4>
+    <div class="thumb-wrap">
+      <img src="https://i.ifh.cc/cHQRqb.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/oqMaoa.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/l3kVgQ.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/4bK90R.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/Hc47P4.png" onclick="openImg(this.src)">
+      <img src="https://i.ifh.cc/T8NNzR.png" onclick="openImg(this.src)">
+    </div>
+  </div>
+</section>
+
+<div class="heart-booking-btn" onclick="openCalendar()">
+  <div style="font-size:35px">❤️</div>
+  <span style="font-size:16px; font-weight:bold;">예약하기</span>
+</div>
+
+<div id="calendarModal">
+  <div class="modal-content">
+    <div style="font-size:30px; color:var(--point); font-weight:bold;">2026년 9월</div>
+    <div class="cal-grid">
+      <div class="cal-day-label">일</div><div class="cal-day-label">월</div><div class="cal-day-label">화</div><div class="cal-day-label">수</div><div class="cal-day-label">목</div><div class="cal-day-label">금</div><div class="cal-day-label">토</div>
+      <div class="cal-date"></div><div class="cal-date"></div>
+      <div class="cal-date">1</div><div class="cal-date">2</div><div class="cal-date">3</div><div class="cal-date">4</div><div class="cal-date">5</div>
+      <div class="cal-date">6</div><div class="cal-date">7</div><div class="cal-date">8</div><div class="cal-date">9</div>
+      <div class="cal-date active" onclick="confirmStep()">10</div>
+      <div class="cal-date">11</div><div class="cal-date">12</div>
+      <div class="cal-date">13</div><div class="cal-date">14</div><div class="cal-date">15</div><div class="cal-date">16</div><div class="cal-date">17</div><div class="cal-date">18</div><div class="cal-date">19</div>
+      <div class="cal-date">20</div><div class="cal-date">21</div><div class="cal-date">22</div><div class="cal-date">23</div><div class="cal-date">24</div><div class="cal-date">25</div><div class="cal-date">26</div>
+      <div class="cal-date">27</div><div class="cal-date">28</div><div class="cal-date">29</div><div class="cal-date">30</div>
+    </div>
+    <div class="cal-notice">
+      <b>[지정요일 휴무 안내]</b><br>
+      🐻 쿠마 : 월요일 / 🐱 냐오 : 화요일 / 🐺 제이 : 수요일<br>
+      <small>* 9월 10일(목)은 예약이 가능한 날입니다.</small>
+    </div>
+    <button class="btn btn-no" style="margin-top:15px; width:100%;" onclick="closeCalendar()">닫기</button>
+  </div>
+</div>
+
+<div id="actionModal"><div class="modal-content" id="modalTarget"></div></div>
+<div id="imgModal" onclick="this.style.display='none'" style="background:rgba(0,0,0,0.9); z-index:4000; cursor:pointer;"><img id="modalImg" src="" style="max-width:90%; border-radius:20px;"></div>
+
+<footer>
+  <div class="law-notice">
+    <b>🐾 수인 인권 및 근로 기준 준수 안내</b><br>
+    말랑말랑 테라피는 [수인보호법 제 24조] 및 [이종족 근로기준법]을 엄격히 준수합니다.
+  </div>
+  <div style="color:var(--sub);">&copy; 2026 Mallang-Mallang Therapy</div>
+</footer>
+
+<script>
+function closeEntrance() {
+  const modal = document.getElementById('bookingModal');
+  modal.classList.add('fade-out');
+  document.body.style.overflow = 'auto';
+}
+function refuseEntrance() {
+  alert('언제든 다시 찾아주세요..🐾');
+  location.reload();
+}
+function openCalendar() {
+  document.getElementById('calendarModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeCalendar() {
+  document.getElementById('calendarModal').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+function confirmStep() {
+  document.getElementById('calendarModal').style.display = 'none';
+  document.getElementById('actionModal').style.display = 'flex';
+  document.getElementById('modalTarget').innerHTML = `
+    <h2 style="color:var(--point);">예약하시겠습니까?</h2>
+    <p>9월 10일(목)로 확정할까요?</p>
+    <div class="btn-group">
+      <button class="btn btn-yes" onclick="successStep()">네</button>
+      <button class="btn btn-no" onclick="closeAction()">아니오</button>
+    </div>`;
+}
+function successStep() {
+  document.getElementById('modalTarget').innerHTML = `
+    <h2 style="color:var(--point);">예약 확정! 🎉</h2>
+    <p>9월 10일에 뵙겠습니다.</p>
+    <button class="btn btn-yes" style="width:100%" onclick="closeAction()">확인</button>`;
+}
+function closeAction() {
+  document.getElementById('actionModal').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+function openImg(src) {
+  document.getElementById('imgModal').style.display = 'flex';
+  document.getElementById('modalImg').src = src;
+}
+</script>
+</body>
+</html>
